@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="P76">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>P76</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--accent:#111;--soft:#f0f0f2;--good:#2f7d55;--warn:#b06b00;--bad:#b33a3a;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:92px}
+header{padding:26px 20px 12px;display:flex;justify-content:space-between;align-items:flex-start}
+.brand{font-size:30px;font-weight:800;letter-spacing:-1px}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+main{padding:0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:10px 0;box-shadow:0 1px 3px #00000008}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.2px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{padding:15px;border-radius:16px;background:var(--soft);text-align:left;min-height:72px}.quick b{display:block;margin-bottom:4px}.quick span{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:flex;flex-direction:column;gap:9px}.pill{display:inline-flex;padding:6px 10px;border-radius:999px;background:var(--soft);font-size:12px}.status{font-size:12px}.ok{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.metric{font-size:28px;font-weight:750;letter-spacing:-1px}.metric small{font-size:13px;font-weight:500;color:var(--muted)}
+.progress{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:#222;border-radius:99px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffef;backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:5}.nav{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px env(safe-area-inset-bottom)}.nav button{background:none;color:var(--muted);padding:8px 3px;font-size:11px}.nav button.active{color:var(--text);font-weight:700}.nav .ico{font-size:20px;display:block;margin-bottom:2px}
+.section{display:none}.section.active{display:block}.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#0007;z-index:10;display:flex;align-items:flex-end;justify-content:center}.modalbox{background:var(--card);width:min(760px,100%);max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 18px 30px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:#fff;outline:none}textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:9px;margin-top:16px}.primary{background:#111;color:#fff;padding:12px 16px;border-radius:13px;font-weight:650}.secondary{background:var(--soft);color:var(--text);padding:12px 16px;border-radius:13px}.danger{background:#fcecec;color:var(--bad);padding:12px 16px;border-radius:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 11px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:13px}.chip.selected{background:#111;color:#fff;border-color:#111}
+.range{width:100%;accent-color:#111}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border-bottom:0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:11px 15px;border-radius:12px;font-size:13px;z-index:20;box-shadow:0 8px 25px #0003}
+.empty{padding:22px 4px;color:var(--muted);text-align:center}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--soft);padding:13px;border-radius:15px}.stat strong{display:block;font-size:20px;margin-top:4px}
+textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+@media(min-width:650px){.app{padding-bottom:30px}.bottom{position:sticky;bottom:0}.modal{align-items:center}.modalbox{border-radius:26px;max-width:650px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">P76</div><div class="sub">Tu proceso, sin perfección.</div></div><button class="secondary" onclick="openModal('settings')">⚙</button></header>
+
+<main>
+<section id="home" class="section active">
+  <div class="card">
+    <div class="row"><div><div class="tiny">Peso actual</div><div class="metric" id="homeWeight">— <small>kg</small></div></div><div style="text-align:right"><div class="tiny">Tendencia</div><div id="trend">—</div></div></div>
+    <div style="margin-top:14px"><div class="tiny">Evolución desde el inicio</div><div class="progress" style="margin-top:7px"><i id="goalProgress" style="width:0%"></i></div><div class="tiny" id="goalText" style="margin-top:6px">Objetivo inicial discreto</div></div>
+  </div>
+
+  <div class="card"><h2>Hoy</h2><div class="grid">
+    <button class="quick" onclick="openModal('sleep')"><b>☾ Sueño</b><span id="todaySleep">Registrar</span></button>
+    <button class="quick" onclick="openModal('food')"><b>＋ Comida</b><span id="todayFood">Registrar</span></button>
+    <button class="quick" onclick="openModal('anxiety')"><b>◌ Ansiedad</b><span id="todayAnxiety">Registrar</span></button>
+    <button class="quick" onclick="openModal('water')"><b>💧 Agua</b><span id="todayWater">0 ml</span></button>
+  </div></div>
+
+  <div class="card"><h2>¿Cómo venís hoy?</h2>
+    <div class="row"><span>Estado</span><span id="todayMood" class="pill">Sin registrar</span></div>
+    <div class="row" style="margin-top:10px"><span>Estrés</span><span id="todayStress" class="pill">—/10</span></div>
+    <div class="actions"><button class="secondary" onclick="openModal('mood')">Registrar estado</button></div>
+  </div>
+
+  <div class="card"><h2>Esta semana</h2><div class="statgrid">
+    <div class="stat"><span class="tiny">Comida puente</span><strong id="weekBridge">0/4</strong></div>
+    <div class="stat"><span class="tiny">Ansiedad</span><strong id="weekAnx">0</strong></div>
+    <div class="stat"><span class="tiny">Sueño medio</span><strong id="weekSleep">—</strong></div>
+    <div class="stat"><span class="tiny">Hambre al llegar</span><strong id="weekHomeHunger">—</strong></div>
+  </div></div>
+
+  <div class="card"><h2>Plan de esta semana</h2><div id="weeklyPlan">Todavía no hay un objetivo definido.</div><div class="actions"><button class="secondary" onclick="openModal('plan')">Editar objetivo</button></div></div>
+
+  <div class="grid">
+    <button class="quick" onclick="openModal('hard')"><b>Hoy estoy teniendo un día difícil</b><span>Un modo más amable para días complicados.</span></button>
+    <button class="quick" onclick="openModal('derail')"><b>Estoy por descarrilar</b><span>Una pausa breve para salir del piloto automático.</span></button>
+  </div>
+</section>
+
+<section id="register" class="section">
+  <div class="card"><h2>Registrar</h2><div class="grid">
+    <button class="quick" onclick="openModal('food')"><b>＋ Comida</b><span>Rápido o detallado</span></button>
+    <button class="quick" onclick="openModal('anxiety')"><b>◌ Ansiedad</b><span>Impulso y contexto</span></button>
+    <button class="quick" onclick="openModal('weight')"><b>⚖ Peso</b><span>Un par de veces por semana</span></button>
+    <button class="quick" onclick="openModal('water')"><b>💧 Agua</b><span>Registro rápido</span></button>
+    <button class="quick" onclick="openModal('sleep')"><b>☾ Sueño</b><span>Descanso de anoche</span></button>
+    <button class="quick" onclick="openModal('mood')"><b>◉ Estado</b><span>Ánimo y estrés</span></button>
+    <button class="quick" onclick="openModal('rehab')"><b>↗ Rehabilitación</b><span>Sin prescribir ejercicios</span></button>
+    <button class="quick" onclick="openModal('measure')"><b>⌁ Medidas</b><span>Opcional</span></button>
+  </div></div>
+  <div class="card"><h2>Historial reciente</h2><div id="recentList"></div></div>
+</section>
+
+<section id="analysis" class="section">
+  <div class="card"><h2>Análisis</h2><div class="statgrid">
+    <div class="stat"><span class="tiny">Peso promedio (7d)</span><strong id="avgWeight">—</strong></div>
+    <div class="stat"><span class="tiny">Cambio semanal</span><strong id="weightChange">—</strong></div>
+    <div class="stat"><span class="tiny">Ansiedad (7d)</span><strong id="anx7">0</strong></div>
+    <div class="stat"><span class="tiny">Comida puente</span><strong id="bridge7">0</strong></div>
+  </div></div>
+  <div class="card"><h2>Patrones detectados</h2><div id="patterns"><div class="empty">Necesitamos algunos registros para empezar a detectar patrones.</div></div></div>
+  <div class="card"><h2>Evolución del peso</h2><div id="weightHistory"></div></div>
+  <div class="card"><h2>Mis estrategias</h2><div id="strategies"></div><div class="actions"><button class="secondary" onclick="openModal('strategy')">＋ Agregar estrategia</button></div></div>
+</section>
+
+<section id="week" class="section">
+  <div class="card"><h2>Resumen semanal</h2><div id="weeklySummary"></div><div class="actions"><button class="primary" onclick="generateSummary()">Generar resumen para ChatGPT</button></div></div>
+  <div class="card"><h2>Objetivo</h2><div id="planDetail"></div></div>
+</section>
+
+<section id="more" class="section">
+  <div class="card"><h2>Mi despensa</h2><div class="tiny">Marcá lo que tenés disponible. P76 usará esto para sugerirte comidas.</div><div class="chips" id="pantry" style="margin-top:12px"></div><div class="actions"><button class="primary" onclick="savePantry()">Guardar despensa</button></div></div>
+  <div class="card"><h2>Medidas corporales</h2><div id="measureHistory"></div><div class="actions"><button class="secondary" onclick="openModal('measure')">Registrar medida</button></div></div>
+  <div class="card"><h2>Backup y datos</h2><p class="tiny">P76 funciona offline. Podés guardar una copia completa de tus datos o restaurarla.</p><div class="actions"><button class="secondary" onclick="exportBackup()">Exportar backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importar</button><input id="importFile" class="hidden" type="file" accept=".json" onchange="importBackup(event)"></div></div>
+  <div class="card"><h2>Configuración</h2><div class="row"><span>Peso inicial</span><b id="settingStart">80.5 kg</b></div><div class="row" style="margin-top:10px"><span>Objetivo inicial</span><b id="settingGoal">76.5 kg</b></div><div class="actions"><button class="secondary" onclick="openModal('settings')">Editar</button></div></div>
+</section>
+</main>
+
+<div class="bottom"><nav class="nav">
+<button class="active" data-tab="home" onclick="showTab('home',this)"><span class="ico">⌂</span>Inicio</button>
+<button data-tab="register" onclick="showTab('register',this)"><span class="ico">＋</span>Registrar</button>
+<button data-tab="analysis" onclick="showTab('analysis',this)"><span class="ico">⌁</span>Análisis</button>
+<button data-tab="week" onclick="showTab('week',this)"><span class="ico">✓</span>Semana</button>
+<button data-tab="more" onclick="showTab('more',this)"><span class="ico">•••</span>Más</button>
+</nav></div>
+</div>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">P76</h2><button class="secondary" onclick="closeModal()">Cerrar</button></div><div id="modalContent"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+const KEY='p76_v1';
+const defaultData={settings:{startWeight:80.5,goalWeight:76.5,height:174},foods:[],anxiety:[],weights:[],water:[],sleep:[],mood:[],rehab:[],meals:[],measures:[],strategies:[],plan:{text:'Hacer comida puente al menos 4 días esta semana.',target:4,done:0},pantry:[]};
+let data=load();
+
+const pantryFoods=['Pan','Arroz','Fideos','Pollo','Carne','Huevos','Papa','Banana','Manzana','Pera','Naranja','Zanahoria','Tomate','Yogur','Avena','Galletitas','Alfajores'];
+function load(){try{return {...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaultData)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmtDate(d){return new Date(d+'T12:00:00').toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})}
+function weekStart(){let d=new Date();d.setHours(0,0,0,0);let day=d.getDay();let diff=(day===0?-6:1-day);d.setDate(d.getDate()+diff);return d.toISOString().slice(0,10)}
+function inLast7(date){let a=new Date();a.setHours(23,59,59,999);let b=new Date();b.setDate(b.getDate()-6);b.setHours(0,0,0,0);let x=new Date(date+'T12:00:00');return x>=b&&x<=a}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.remove('hidden');setTimeout(()=>x.classList.add('hidden'),2200)}
+function showTab(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');renderAll()}
+function openModal(type){
+ const titles={food:'Registrar comida',anxiety:'Registrar ansiedad',weight:'Registrar peso',water:'Registrar agua',sleep:'Registrar sueño',mood:'Estado de hoy',rehab:'Rehabilitación',measure:'Medidas corporales',plan:'Objetivo semanal',strategy:'Nueva estrategia',settings:'Configuración',hard:'Día difícil',derail:'Estoy por descarrilar'};
+ document.getElementById('modalTitle').textContent=titles[type]||'P76';
+ document.getElementById('modalContent').innerHTML=modalHTML(type);
+ document.getElementById('modal').classList.remove('hidden');
+}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function modalHTML(type){
+ if(type==='food')return `<label>Tipo</label><select id="foodType"><option>Desayuno</option><option>Almuerzo</option><option>Merienda / comida puente</option><option>Cena</option><option>Extra</option></select><label>¿Qué comiste?</label><textarea id="foodText" placeholder="Ej.: arroz con pollo, 2 medialunas, banana..."></textarea><label>Hambre antes: <b id="foodHVal">5</b>/10</label><input class="range" id="foodH" type="range" min="0" max="10" value="5" oninput="foodHVal.textContent=this.value"><label>Saciedad después</label><select id="foodSat"><option>Satisfecho</option><option>Todavía con hambre</option><option>Muy lleno</option><option>Extremadamente lleno</option></select><label>Registro</label><select id="foodMode"><option>Rápido</option><option>Detallado</option></select><div class="actions"><button class="primary" onclick="saveFood()">Guardar</button></div>`;
+ if(type==='anxiety')return `<label>¿Qué está pasando?</label><div class="chips" id="anxReasons">${['Hambre física','Ansiedad','Estrés','Aburrimiento','Tristeza','Cansancio','Antojo','Necesidad de recompensa','No sé'].map(x=>`<button class="chip" onclick="this.classList.toggle('selected')">${x}</button>`).join('')}</div><label>Intensidad: <b id="anxVal">5</b>/10</label><input class="range" id="anxIntensity" type="range" min="1" max="10" value="5" oninput="anxVal.textContent=this.value"><label>¿Qué pasó antes?</label><input id="anxTrigger" placeholder="Ej.: día difícil, llegué a casa..."><label>¿Qué hiciste?</label><select id="anxAction"><option>Comí</option><option>Esperé</option><option>Tomé agua</option><option>Me distraje</option><option>Tomé mate</option><option>Me fui a dormir</option><option>Otra cosa</option></select><label>¿Qué comiste, si comiste?</label><textarea id="anxFood" placeholder="Opcional"></textarea><label>¿Querés probar una pausa de 10 minutos?</label><div class="actions"><button class="secondary" onclick="startPause()">Sí, iniciar pausa</button><button class="primary" onclick="saveAnxiety()">Guardar</button></div><div id="pauseArea"></div>`;
+ if(type==='weight')return `<label>Peso (kg)</label><input id="weightVal" type="number" step="0.1" min="30" max="250" placeholder="80.5"><label>Hora (opcional)</label><input id="weightTime" type="time"><div class="actions"><button class="primary" onclick="saveWeight()">Guardar</button></div>`;
+ if(type==='water')return `<h3>¿Cuánta agua?</h3><div class="grid">${[250,500,750,1000].map(n=>`<button class="quick" onclick="addWater(${n})"><b>+${n} ml</b><span>Agua</span></button>`).join('')}</div><div class="actions"><button class="secondary" onclick="closeModal()">Listo</button></div>`;
+ if(type==='sleep')return `<label>Me acosté</label><input id="sleepBed" type="time"><label>Me dormí aproximadamente</label><input id="sleepAsleep" type="time"><label>Me levanté</label><input id="sleepWake" type="time"><label>Calidad: <b id="sleepVal">3</b>/5</label><input class="range" id="sleepQuality" type="range" min="1" max="5" value="3" oninput="sleepVal.textContent=this.value"><label>¿Me costó conciliar el sueño?</label><select id="sleepHard"><option>Sí</option><option>No</option></select><label>¿Me costó levantarme?</label><select id="sleepWakeHard"><option>Sí</option><option>No</option></select><div class="actions"><button class="primary" onclick="saveSleep()">Guardar</button></div>`;
+ if(type==='mood')return `<label>Estado general</label><select id="moodVal"><option>Muy mal</option><option>Mal</option><option selected>Normal</option><option>Bien</option><option>Muy bien</option></select><label>Estrés: <b id="stressVal">5</b>/10</label><input class="range" id="stress" type="range" min="0" max="10" value="5" oninput="stressVal.textContent=this.value"><div class="actions"><button class="primary" onclick="saveMood()">Guardar</button></div>`;
+ if(type==='rehab')return `<label>¿Fuiste hoy?</label><select id="rehabYes"><option>Sí</option><option>No</option></select><label>¿Cómo te sentiste?</label><select id="rehabFeel"><option>Bien</option><option>Normal</option><option>Cansado</option><option>Molesto/dolorido</option></select><div class="actions"><button class="primary" onclick="saveRehab()">Guardar</button></div>`;
+ if(type==='measure')return `<p class="tiny">Opcional. Podés dejar campos vacíos.</p><label>Cintura (cm)</label><input id="mWaist" type="number" step="0.1"><label>Abdomen (cm)</label><input id="mAbd" type="number" step="0.1"><label>Cadera (cm)</label><input id="mHip" type="number" step="0.1"><div class="actions"><button class="primary" onclick="saveMeasure()">Guardar</button></div>`;
+ if(type==='plan')return `<label>Objetivo de esta semana</label><textarea id="planText">${esc(data.plan.text)}</textarea><label>Meta (veces)</label><input id="planTarget" type="number" min="1" max="14" value="${data.plan.target}"><div class="actions"><button class="primary" onclick="savePlan()">Guardar</button></div>`;
+ if(type==='strategy')return `<label>Estrategia</label><textarea id="strategyText" placeholder="Ej.: esperar 10 minutos cuando la ansiedad está alta"></textarea><div class="actions"><button class="primary" onclick="saveStrategy()">Guardar</button></div>`;
+ if(type==='settings')return `<label>Peso inicial (kg)</label><input id="startW" type="number" step="0.1" value="${data.settings.startWeight}"><label>Objetivo inicial (kg)</label><input id="goalW" type="number" step="0.1" value="${data.settings.goalWeight}"><label>Altura (cm)</label><input id="heightW" type="number" value="${data.settings.height}"><div class="actions"><button class="primary" onclick="saveSettings()">Guardar</button></div>`;
+ if(type==='hard')return `<h3>Hoy no necesitamos hacerlo perfecto.</h3><p class="muted">El objetivo ahora es evitar que un día difícil se convierta en una noche de piloto automático. Registrá cómo estás y elegí una acción pequeña.</p><label>¿Qué pasó?</label><textarea id="hardText" placeholder="Opcional"></textarea><div class="actions"><button class="secondary" onclick="openModal('anxiety')">Registrar ansiedad</button><button class="primary" onclick="closeModal();toast('Día difícil registrado. Mañana seguimos.')">Seguir</button></div>`;
+ if(type==='derail')return `<h3>Frenemos un segundo.</h3><p class="muted">No tenés que prohibirte comer. Primero distingamos hambre de ansiedad.</p><label>Hambre: <b id="derailHVal">8</b>/10</label><input class="range" id="derailH" type="range" min="0" max="10" value="8" oninput="derailHVal.textContent=this.value"><label>Ansiedad: <b id="derailAVal">6</b>/10</label><input class="range" id="derailA" type="range" min="0" max="10" value="6" oninput="derailAVal.textContent=this.value"><label>¿Comiste comida puente?</label><select id="derailBridge"><option>No</option><option>Sí</option></select><div class="actions"><button class="secondary" onclick="startDerailPause()">Pausa de 10 minutos</button><button class="primary" onclick="saveDerail()">Registrar y seguir</button></div><div id="derailArea"></div>`;
+}
+function saveFood(){let type=document.getElementById('foodType').value,text=document.getElementById('foodText').value.trim();if(!text)return toast('Contame qué comiste.');data.meals.push({date:today(),type,text,hunger:+document.getElementById('foodH').value,sat:document.getElementById('foodSat').value,mode:document.getElementById('foodMode').value,time:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})});save();closeModal();toast('Comida registrada.')}
+function saveAnxiety(){let reasons=[...document.querySelectorAll('#anxReasons .selected')].map(x=>x.textContent);data.anxiety.push({date:today(),time:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),reasons,intensity:+document.getElementById('anxIntensity').value,trigger:document.getElementById('anxTrigger').value,action:document.getElementById('anxAction').value,food:document.getElementById('anxFood').value});save();closeModal();toast('Ansiedad registrada.')}
+function startPause(){document.getElementById('pauseArea').innerHTML='<div class="card" style="margin-top:15px;text-align:center"><div class="metric" id="timer">10:00</div><div class="tiny">No tenés que decidir nada durante estos 10 minutos.</div></div>';let end=Date.now()+600000;let iv=setInterval(()=>{let s=Math.max(0,Math.ceil((end-Date.now())/1000));document.getElementById('timer').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(!s)clearInterval(iv)},200)}
+function startDerailPause(){document.getElementById('derailArea').innerHTML='<div class="card" style="margin-top:15px;text-align:center"><div class="metric" id="dTimer">10:00</div><div class="tiny">Después podés decidir qué necesitás.</div></div>';let end=Date.now()+600000;let iv=setInterval(()=>{let s=Math.max(0,Math.ceil((end-Date.now())/1000));let el=document.getElementById('dTimer');if(el)el.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(!s)clearInterval(iv)},200)}
+function saveWeight(){let v=+document.getElementById('weightVal').value;if(!v)return toast('Ingresá un peso.');data.weights.push({date:today(),value:v,time:document.getElementById('weightTime').value});save();closeModal();toast('Peso registrado.')}
+function addWater(n){let x=data.water.find(x=>x.date===today());if(!x){x={date:today(),ml:0};data.water.push(x)}x.ml+=n;save();closeModal();toast(`+${n} ml registrados.`)}
+function saveSleep(){data.sleep.push({date:today(),bed:document.getElementById('sleepBed').value,asleep:document.getElementById('sleepAsleep').value,wake:document.getElementById('sleepWake').value,quality:+document.getElementById('sleepQuality').value,hard:document.getElementById('sleepHard').value,wakeHard:document.getElementById('sleepWakeHard').value});save();closeModal();toast('Sueño registrado.')}
+function saveMood(){data.mood.push({date:today(),value:document.getElementById('moodVal').value,stress:+document.getElementById('stress').value});save();closeModal();toast('Estado registrado.')}
+function saveRehab(){data.rehab.push({date:today(),yes:document.getElementById('rehabYes').value,feel:document.getElementById('rehabFeel').value});save();closeModal();toast('Rehabilitación registrada.')}
+function saveMeasure(){let o={date:today(),waist:document.getElementById('mWaist').value,abd:document.getElementById('mAbd').value,hip:document.getElementById('mHip').value};if(!o.waist&&!o.abd&&!o.hip)return toast('Podés registrar una medida o cerrar.');data.measures.push(o);save();closeModal();toast('Medidas registradas.')}
+function savePlan(){data.plan.text=document.getElementById('planText').value.trim()||'Objetivo semanal';data.plan.target=Math.max(1,+document.getElementById('planTarget').value||1);save();closeModal();toast('Objetivo actualizado.')}
+function saveStrategy(){let t=document.getElementById('strategyText').value.trim();if(!t)return toast('Escribí la estrategia.');data.strategies.push({date:today(),text:t});save();closeModal();toast('Estrategia guardada.')}
+function saveSettings(){data.settings.startWeight=+document.getElementById('startW').value||80.5;data.settings.goalWeight=+document.getElementById('goalW').value||76.5;data.settings.height=+document.getElementById('heightW').value||174;save();closeModal();toast('Configuración guardada.')}
+function saveDerail(){let h=+document.getElementById('derailH').value,a=+document.getElementById('derailA').value,b=document.getElementById('derailBridge').value;data.anxiety.push({date:today(),time:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),reasons:['Modo estoy por descarrilar'],intensity:a,trigger:'Intervención P76',action:'Pausa/registro',food:'',hunger:h,bridge:b});save();closeModal();toast('Registrado. Seguí con la noche, sin castigos.')}
+function savePantry(){data.pantry=[...document.querySelectorAll('#pantry .selected')].map(x=>x.textContent);save();toast('Despensa guardada.')}
+function generateSummary(){let s=buildSummary();navigator.clipboard?.writeText(s).then(()=>toast('Resumen copiado para ChatGPT.')).catch(()=>{let w=window.open();w.document.write('<pre style="white-space:pre-wrap;font-family:Arial;padding:20px">'+esc(s)+'</pre>')})}
+function buildSummary(){let ws=data.weights.filter(x=>inLast7(x.date));let avg=ws.length?ws.reduce((a,b)=>a+b.value,0)/ws.length:null;let anx=data.anxiety.filter(x=>inLast7(x.date));let bridge=data.meals.filter(x=>inLast7(x.date)&&x.type.includes('comida puente'));let water=data.water.filter(x=>inLast7(x.date));let sl=data.sleep.filter(x=>inLast7(x.date));let avgWater=water.length?water.reduce((a,b)=>a+b.ml,0)/water.length:0;let avgSleep=sl.length?sl.reduce((a,b)=>a+b.quality,0)/sl.length:0;return `P76 — Resumen semanal\nSemana: ${weekStart()} en adelante\nPeso promedio (7d): ${avg?avg.toFixed(1)+' kg':'sin datos'}\nCambio respecto al inicio: ${avg?(avg-data.settings.startWeight).toFixed(1)+' kg':'sin datos'}\nEpisodios de ansiedad: ${anx.length}\nIntensidad promedio de ansiedad: ${anx.length?(anx.reduce((a,b)=>a+b.intensity,0)/anx.length).toFixed(1):'—'}/10\nComidas puente registradas: ${bridge.length}\nAgua promedio registrada: ${avgWater?Math.round(avgWater)+' ml/día':'sin datos'}\nCalidad de sueño promedio: ${avgSleep?avgSleep.toFixed(1)+'/5':'sin datos'}\nObjetivo: ${data.plan.text}\n\nPrincipales desencadenantes registrados:\n${anx.flatMap(x=>x.reasons||[]).slice(0,12).join(', ')||'sin datos'}\n\nNota: este resumen es para analizar patrones y decidir el próximo pequeño experimento, no para juzgar la semana.`}
+function renderAll(){renderHome();renderRecent();renderAnalysis();renderWeek();renderMore();document.getElementById('settingStart').textContent=data.settings.startWeight.toFixed(1)+' kg';document.getElementById('settingGoal').textContent=data.settings.goalWeight.toFixed(1)+' kg'}
+function renderHome(){let ws=[...data.weights].sort((a,b)=>b.date.localeCompare(a.date));let current=ws[0]?.value??null;document.getElementById('homeWeight').innerHTML=current?current.toFixed(1)+' <small>kg</small>':'— <small>kg</small>';let avg7=ws.filter(x=>inLast7(x.date));let avg=avg7.length?avg7.reduce((a,b)=>a+b.value,0)/avg7.length:null;let prev=ws.filter(x=>{let d=new Date();d.setDate(d.getDate()-13);return new Date(x.date+'T12:00:00')>=d&&inLast7(x.date)===false});document.getElementById('trend').textContent=avg?`≈ ${avg.toFixed(1)} kg`:'—';let start=data.settings.startWeight,goal=data.settings.goalWeight;let pct=Math.max(0,Math.min(100,((start-(avg??start))/(start-goal))*100));document.getElementById('goalProgress').style.width=pct+'%';document.getElementById('goalText').textContent=avg?`Promedio 7 días: ${avg.toFixed(1)} kg`:`Objetivo inicial: ${goal.toFixed(1)} kg`;let sl=data.sleep.find(x=>x.date===today()),me=data.meals.filter(x=>x.date===today()),an=data.anxiety.filter(x=>x.date===today()),wa=data.water.find(x=>x.date===today()),mo=data.mood.find(x=>x.date===today());document.getElementById('todaySleep').textContent=sl?`Calidad ${sl.quality}/5`:'Registrar';document.getElementById('todayFood').textContent=me.length?`${me.length} registro${me.length>1?'s':''}`:'Registrar';document.getElementById('todayAnxiety').textContent=an.length?`${an.length} episodio${an.length>1?'s':''}`:'Registrar';document.getElementById('todayWater').textContent=(wa?.ml||0)+' ml';document.getElementById('todayMood').textContent=mo?.value||'Sin registrar';document.getElementById('todayStress').textContent=mo?mo.stress+'/10':'—/10';let br=data.meals.filter(x=>inLast7(x.date)&&x.type.includes('comida puente')).length;document.getElementById('weekBridge').textContent=`${br}/${data.plan.target}`;document.getElementById('weekAnx').textContent=data.anxiety.filter(x=>inLast7(x.date)).length;let ss=data.sleep.filter(x=>inLast7(x.date));document.getElementById('weekSleep').textContent=ss.length?(ss.reduce((a,b)=>a+b.quality,0)/ss.length).toFixed(1)+'/5':'—';let home=data.anxiety.filter(x=>inLast7(x.date)&&x.hunger!=null);document.getElementById('weekHomeHunger').textContent=home.length?(home.reduce((a,b)=>a+b.hunger,0)/home.length).toFixed(1)+'/10':'—';document.getElementById('weeklyPlan').textContent=data.plan.text}
+function renderRecent(){let all=[...data.meals.map(x=>({...x,k:'Comida'})),...data.anxiety.map(x=>({...x,k:'Ansiedad'})),...data.weights.map(x=>({...x,k:'Peso'}))].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,10);document.getElementById('recentList').innerHTML=all.length?all.map(x=>`<div class="listitem"><div class="row"><b>${x.k}</b><span class="tiny">${fmtDate(x.date)} ${x.time||''}</span></div><div class="tiny">${esc(x.text||((x.value||'')+' kg')||(x.reasons||[]).join(', '))}</div></div>`).join(''):'<div class="empty">Todavía no hay registros.</div>'}
+function renderAnalysis(){let w=data.weights.filter(x=>inLast7(x.date)),avg=w.length?w.reduce((a,b)=>a+b.value,0)/w.length:null;let prev=data.weights.filter(x=>{let d=new Date();d.setDate(d.getDate()-13);let xD=new Date(x.date+'T12:00:00');return xD>=d&&xD<new Date(new Date().setDate(new Date().getDate()-6))});let pavg=prev.length?prev.reduce((a,b)=>a+b.value,0)/prev.length:null;document.getElementById('avgWeight').textContent=avg?avg.toFixed(1)+' kg':'—';document.getElementById('weightChange').textContent=avg&&pavg?(avg-pavg).toFixed(1)+' kg':'—';document.getElementById('anx7').textContent=data.anxiety.filter(x=>inLast7(x.date)).length;document.getElementById('bridge7').textContent=data.meals.filter(x=>inLast7(x.date)&&x.type.includes('comida puente')).length;let anx=data.anxiety.filter(x=>inLast7(x.date));let high=anx.filter(x=>x.intensity>=7).length;let hunger=anx.filter(x=>x.hunger>=8).length;let pat=[];if(high>=2)pat.push(`Hay ${high} episodios de ansiedad alta (≥7/10) en los últimos 7 días.`);if(hunger>=2)pat.push(`${hunger} registros de ansiedad ocurrieron con hambre ≥8/10. Vale la pena observar si la comida puente cambia este patrón.`);if(data.pantry.length)pat.push(`Tenés ${data.pantry.length} alimentos cargados en tu despensa para sugerencias.`);document.getElementById('patterns').innerHTML=pat.length?pat.map(x=>`<div class="listitem">${x}</div>`).join(''):'<div class="empty">Necesitamos algunos registros para empezar a detectar patrones.</div>';let hist=[...data.weights].sort((a,b)=>a.date.localeCompare(b.date)).slice(-12);document.getElementById('weightHistory').innerHTML=hist.length?hist.map(x=>`<div class="row listitem"><span>${fmtDate(x.date)}</span><b>${x.value.toFixed(1)} kg</b></div>`).join(''):'<div class="empty">Registrá algunos pesos para ver tu evolución.</div>';document.getElementById('strategies').innerHTML=data.strategies.length?data.strategies.slice(-8).reverse().map(x=>`<div class="listitem">${esc(x.text)}<div class="tiny">${fmtDate(x.date)}</div></div>`).join(''):'<div class="empty">Todavía no hay estrategias guardadas.</div>'}
+function renderWeek(){let s=buildSummary().split('\\n').slice(2).map(x=>{let p=x.split(':');return `<div class="listitem"><div class="row"><span>${esc(p.shift())}</span><b>${esc(p.join(':'))}</b></div></div>`}).join('');document.getElementById('weeklySummary').innerHTML=s;document.getElementById('planDetail').innerHTML=`<b>${esc(data.plan.text)}</b><div class="tiny" style="margin-top:6px">Meta: ${data.plan.target} veces</div>`}
+function renderMore(){document.getElementById('pantry').innerHTML=pantryFoods.map(x=>`<button class="chip ${data.pantry.includes(x)?'selected':''}" onclick="this.classList.toggle('selected')">${x}</button>`).join('');document.getElementById('measureHistory').innerHTML=data.measures.length?data.measures.slice(-8).reverse().map(x=>`<div class="listitem"><div class="row"><b>${fmtDate(x.date)}</b><span class="tiny">${x.waist?`Cintura ${x.waist} cm`:''} ${x.abd?`· Abd. ${x.abd} cm`:''} ${x.hip?`· Cadera ${x.hip} cm`:''}</span></div></div>`).join(''):'<div class="empty">Todavía no hay medidas registradas.</div>'}
+function exportBackup(){let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`P76-backup-${today()}.json`;a.click();URL.revokeObjectURL(a.href);toast('Backup exportado.')}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.data)throw Error();data={...defaultData,...x.data};save();toast('Backup restaurado.')}catch(err){toast('No pude leer ese backup.')}};r.readAsText(f)}
+renderAll();
+</script>
+</body>
+</html>
