@@ -1,17 +1,15 @@
-# P76
+# P76 V1.3 — build limpia
 
-P76 es una PWA offline para seguimiento personal de alimentación, ansiedad, sueño, peso y hábitos.
+PWA offline para seguimiento personal de alimentación, ansiedad, sueño, peso y hábitos.
 
-## GitHub Pages
+## Publicar en GitHub Pages
+1. Subir los cinco archivos de esta carpeta a la raíz del repositorio.
+2. Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+3. Esperar a que GitHub Pages publique la nueva versión.
 
-1. Crear un repositorio llamado `P76`.
-2. Subir estos archivos a la raíz.
-3. Settings → Pages.
-4. Deploy from a branch → `main` → `/ (root)` → Save.
-5. Abrir la URL generada.
+## Importante
+Esta versión usa un service worker con caché `p76-clean-v1-3` y prioriza la red para los archivos de la aplicación, evitando que una actualización de GitHub quede atrapada detrás de una versión vieja.
 
-## iPhone
+El registro de peso acepta tanto `80,5` como `80.5`.
 
-Abrir la URL en Safari → Compartir → Añadir a pantalla de inicio.
-
-Los datos se guardan localmente. Usar Exportar backup periódicamente.
+Los datos se guardan localmente y pueden exportarse mediante el backup de P76.
